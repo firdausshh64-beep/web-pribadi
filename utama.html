@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Pribadi FIRDAUS DWI MUKHAROM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* --- CSS tetap sama seperti punyamu --- */
+body { 
+  margin:0; font-family:'Poppins',sans-serif; 
+  background:#f3f4f6; color:#333; 
+  display:flex; flex-direction:column; min-height:100vh;
+  line-height:1.6;
+}
+header { 
+  background:linear-gradient(90deg,#2563eb,#1e40af); 
+  color:white; 
+  padding:12px 20px; 
+  position:fixed; top:0; left:0; width:100%; 
+  display:flex; align-items:center; justify-content:flex-start; 
+  gap:20px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2); 
+  z-index:1000;
+}
+header h1 { margin:0; font-size:20px; font-weight:600; cursor:pointer; white-space:nowrap; transition:0.3s; }
+header h1:hover { transform:scale(1.05); }
+nav { display:flex; gap:10px; }
+nav a { color:white; text-decoration:none; font-weight:500; padding:6px 12px; border-radius:6px; cursor:pointer; transition:0.3s; }
+nav a:hover { background: rgba(255,255,255,0.25); }
+nav a.active { background:#1e3a8a; }
+main { margin-top:80px; padding:20px; flex:1; }
+.card { background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.08); margin:20px auto; max-width:850px; width:100%; box-sizing:border-box; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+h2 { margin-top:0; color:#2563eb; margin-bottom:15px; font-weight:600; }
+.btn { padding:7px 14px; border:none; border-radius:6px; cursor:pointer; font-weight:600; margin-right:6px; transition:all 0.3s ease; }
+.btn-primary { background:#2563eb; color:white; }
+.btn-primary:hover { background:#1e40af; transform:translateY(-2px); }
+.btn-secondary { background:#e5e7eb; }
+.btn-secondary:hover { background:#d1d5db; }
+form input, form textarea, form select { width:100%; padding:10px; margin:5px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; font-family:'Poppins'; }
+.hidden { display:none; }
+.article { border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:10px; background:#fafafa; }
+/* Profil */
+.profile-container { width:110px; height:110px; border-radius:50%; border:3px solid #2563eb; background:linear-gradient(135deg,#e5e7eb,#f9fafb); display:flex; align-items:center; justify-content:center; margin:0 auto 15px auto; overflow:hidden; font-size:13px; font-weight:bold; color:#2563eb; position:relative; cursor:pointer; transition:0.3s; }
+.profile-container:hover { transform:scale(1.05); }
+.profile-container span { position:absolute; text-align:center; width:100%; top:50%; transform:translateY(-50%); }
+.profile-pic { width:100%; height:100%; object-fit:cover; display:none; }
+/* Input foto */
+.photo-buttons { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:15px; }
+.photo-buttons input[type=file] { flex:1; height:38px; border-radius:6px; border:1px solid #ccc; padding:5px; }
+.photo-buttons button { height:38px; border:none; border-radius:6px; background:#e5e7eb; cursor:pointer; }
+/* About table */
+.about-table { display:flex; flex-direction:column; gap:12px; }
+.about-row { display:flex; flex-direction:column; }
+.about-row .label { font-weight:600; margin-bottom:3px; color:#111827; }
+.about-row .value { border-bottom:1px solid #ccc; padding:5px 0; color:#374151; }
+/* Search box */
+#searchBox { display:flex; gap:8px; margin-bottom:10px; }
+#searchInput { flex:1; padding:8px 10px; border-radius:6px; border:1px solid #ccc; }
+/* Tambah jarak daftar tugas */
+#articleList { margin-top:15px; }
+/* Footer */
+footer { background:linear-gradient(90deg,#1e40af,#2563eb); color:white; text-align:center; padding:12px 15px; font-size:14px; border-top:2px solid #1e3a8a; margin-top:auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 onclick="showSection('home')">Web Pribadi</h1>
+  <nav>
+    <a id="link-home" class="active" onclick="showSection('home')">Beranda</a>
+    <a id="link-tugas" onclick="showSection('tugas')">Tugas</a>
+    <a id="link-about" onclick="showSection('about')">Tentang Saya</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Beranda -->
+  <section id="home" class="card">
+    <h2>Beranda</h2>
+    <p><strong>Arti Web:</strong> Web adalah sistem informasi yang memungkinkan kita mengakses konten digital melalui internet.</p>
+    <p><strong>Tujuan Web Pribadi Ini:</strong></p>
+    <ul>
+      <li>Menampilkan profil pribadi.</li>
+      <li>Memberikan informasi pendidikan, hobi, dan kontak.</li>
+      <li>Menampilkan daftar tugas.</li>
+      <li>Pengalaman belajar membuat web interaktif.</li>
+    </ul>
+    <div id="reportTasks" style="margin-top:15px;">
+      <h3>Laporan Tugas</h3>
+      <div id="homeTaskList"><em>Belum ada tugas yang ditambahkan.</em></div>
+    </div>
+  </section>
+
+  <!-- Tugas (pindah ke tengah) -->
+  <section id="tugas" class="card hidden">
+    <h2>Tugas</h2>
+    <div id="searchBox">
+      <input type="text" id="searchInput" placeholder="Cari tugas...">
+      <button class="btn btn-primary" onclick="searchTasks()">Cari</button>
+      <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+    </div>
+    <button id="addTaskBtn" class="btn btn-primary" onclick="showForm()">+ Tambah Tugas</button>
+    <form id="articleForm" class="hidden" onsubmit="saveArticle(event)">
+      <input type="text" id="title" placeholder="Judul Tugas" required>
+      <textarea id="content" rows="4" placeholder="Isi Tugas" required></textarea>
+      <input type="file" id="taskFile" accept=".pdf,.doc,.docx,.jpg,.png,.ppt,.pptx">
+      <div style="margin-top:8px; display:flex; gap:8px;">
+        <button class="btn btn-primary" type="submit">Simpan</button>
+        <button class="btn btn-secondary" type="button" onclick="cancelForm()">Batal</button>
+      </div>
+    </form>
+    <div id="articleList"></div>
+  </section>
+
+  <!-- Tentang Saya (dipindah ke bawah) -->
+  <section id="about" class="card hidden">
+    <h2>Tentang Saya</h2>
+    <div id="aboutContent">
+      <div class="profile-container" id="profileContainer">
+        <img id="profilePic" class="profile-pic" alt="Foto Profil">
+        <span id="ppText">Foto Profil</span>
+      </div>
+      <div class="about-table">
+        <div class="about-row"><div class="label">Nama:</div><div class="value">–</div></div>
+        <div class="about-row"><div class="label">Perguruan Tinggi:</div><div class="value">–</div></div>
+        <div class="about-row"><div class="label">Fakultas:</div><div class="value">–</div></div>
+        <div class="about-row"><div class="label">Program Studi:</div><div class="value">–</div></div>
+        <div class="about-row"><div class="label">Tanggal Lahir:</div><div class="value">–</div></div>
+        <div class="about-row"><div class="label">Alamat:</div><div class="value">–</div></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:15px;" onclick="editAbout()">Edit Profil</button>
+    </div>
+
+    <form id="aboutForm" class="hidden" onsubmit="saveAbout(event)">
+      <div class="profile-container">
+        <img id="formProfilePic" class="profile-pic" alt="Foto Profil">
+        <span id="formPPText">Foto Profil</span>
+      </div>
+      <div class="photo-buttons">
+        <input type="file" id="photoInput" accept="image/*" onchange="changePhoto(event)">
+        <button type="button" onclick="deletePhoto()">Hapus Foto</button>
+      </div>
+      <div class="about-table">
+        <div class="about-row"><div class="label">Nama:</div><input type="text" id="nama"></div>
+        <div class="about-row"><div class="label">Perguruan Tinggi:</div><input type="text" id="sekolah"></div>
+        <div class="about-row"><div class="label">Fakultas:</div><input type="text" id="fakultas"></div>
+        <div class="about-row"><div class="label">Program Studi:</div><input type="text" id="prodi"></div>
+        <div class="about-row"><div class="label">Tanggal Lahir:</div><input type="date" id="lahir"></div>
+        <div class="about-row"><div class="label">Alamat:</div><input type="text" id="alamat"></div>
+      </div>
+      <div style="margin-top:8px; display:flex; gap:8px;">
+        <button class="btn btn-primary" type="submit">Simpan</button>
+        <button class="btn btn-secondary" type="button" onclick="cancelAbout()">Batal</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 FIRDAUS DWI MUKHAROM. All rights reserved.</p>
+</footer>
+
+<script>
+/* --- JS tetap sama seperti punyamu (navigasi, tugas, tentang saya) --- */
+function showSection(id){document.querySelectorAll('main section').forEach(sec=>sec.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));document.getElementById('link-'+id).classList.add('active');}
+/* Tentang Saya */
+let currentProfileSrc='';
+function editAbout(){document.getElementById('aboutContent').classList.add('hidden');document.getElementById('aboutForm').classList.remove('hidden');}
+function cancelAbout(){document.getElementById('aboutContent').classList.remove('hidden');document.getElementById('aboutForm').classList.add('hidden');}
+function saveAbout(e){e.preventDefault();function check(val){return val.trim()===''?'–':val;}if(document.getElementById('formProfilePic').src) currentProfileSrc=document.getElementById('formProfilePic').src;let profileHTML=`<div class="profile-container">`;if(currentProfileSrc!==''){profileHTML+=`<img class="profile-pic" src="${currentProfileSrc}" style="display:block">`;} else {profileHTML+=`<span>Foto Profil</span>`;}profileHTML+=`</div>`;document.getElementById('aboutContent').innerHTML=profileHTML+`
+    <div class="about-table">
+      <div class="about-row"><div class="label">Nama:</div><div class="value">${check(document.getElementById('nama').value)}</div></div>
+      <div class="about-row"><div class="label">Perguruan Tinggi:</div><div class="value">${check(document.getElementById('sekolah').value)}</div></div>
+      <div class="about-row"><div class="label">Fakultas:</div><div class="value">${check(document.getElementById('fakultas').value)}</div></div>
+      <div class="about-row"><div class="label">Program Studi:</div><div class="value">${check(document.getElementById('prodi').value)}</div></div>
+      <div class="about-row"><div class="label">Tanggal Lahir:</div><div class="value">${check(document.getElementById('lahir').value)}</div></div>
+      <div class="about-row"><div class="label">Alamat:</div><div class="value">${check(document.getElementById('alamat').value)}</div></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:15px;" onclick="editAbout()">Edit Profil</button>`;cancelAbout();}
+function changePhoto(e){const file=e.target.files[0];if(file){const reader=new FileReader();reader.onload=function(event){document.getElementById('formProfilePic').src=event.target.result;document.getElementById('formProfilePic').style.display='block';document.getElementById('formPPText').style.display='none';currentProfileSrc=event.target.result;};reader.readAsDataURL(file);}}
+function deletePhoto(){document.getElementById('formProfilePic').src='';document.getElementById('formProfilePic').style.display='none';document.getElementById('formPPText').style.display='flex';currentProfileSrc='';}
+/* Tugas */
+let articles=[];let editId=null;
+function showForm(){document.getElementById('articleForm').classList.remove('hidden');document.getElementById('searchBox').style.display='none';document.getElementById('addTaskBtn').style.display='none';document.getElementById('articleList').style.display='none';if(editId===null){document.getElementById('title').value='';document.getElementById('content').value='';document.getElementById('taskFile').value='';}}
+function cancelForm(){document.getElementById('articleForm').classList.add('hidden');document.getElementById('searchBox').style.display='flex';document.getElementById('addTaskBtn').style.display='inline-block';document.getElementById('articleList').style.display='block';editId=null;}
+function saveArticle(e){e.preventDefault();const title=document.getElementById('title').value;const content=document.getElementById('content').value;const fileInput=document.getElementById('taskFile');let fileData=null;if(fileInput.files.length>0){const file=fileInput.files[0];fileData={name:file.name,url:URL.createObjectURL(file)};}if(editId!==null){articles[editId].title=title;articles[editId].content=content;articles[editId].file=fileData;editId=null;} else {articles.unshift({title,content,file:fileData});}renderArticles();cancelForm();}
+function renderArticles(){const list=document.getElementById('articleList');list.innerHTML='';articles.forEach((a,i)=>{const div=document.createElement('div');div.className='article';div.innerHTML=`<h3>${a.title}</h3><p>${a.content}</p>${a.file?`<p><a href="${a.file.url}" target="_blank"><i class="fa-solid fa-paperclip"></i> ${a.file.name}</a></p>`:''}<button class="btn btn-primary" onclick="editArticle(${i})"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn btn-secondary" onclick="deleteArticle(${i})"><i class="fa-solid fa-trash"></i> Hapus</button>`;list.appendChild(div);});const homeList=document.getElementById('homeTaskList');if(articles.length===0){homeList.innerHTML='<em>Belum ada tugas yang ditambahkan.</em>';} else {homeList.innerHTML='';articles.forEach(a=>{const item=document.createElement('div');item.className='article';item.innerHTML=`<h4>${a.title}</h4><p>${a.content}</p>${a.file?`<p><a href="${a.file.url}" target="_blank"><i class="fa-solid fa-paperclip"></i> ${a.file.name}</a></p>`:''}`;homeList.appendChild(item);});}}
+function editArticle(i){editId=i;showForm();document.getElementById('title').value=articles[i].title;document.getElementById('content').value=articles[i].content;}
+function deleteArticle(i){if(confirm('Hapus tugas ini?')){articles.splice(i,1);renderArticles();}}
+function searchTasks(){const query=document.getElementById('searchInput').value.toLowerCase();const filtered=articles.filter(a=>a.title.toLowerCase().includes(query)||a.content.toLowerCase().includes(query));const list=document.getElementById('articleList');list.innerHTML='';filtered.forEach((a,i)=>{const div=document.createElement('div');div.className='article';div.innerHTML=`<h3>${a.title}</h3><p>${a.content}</p>${a.file?`<p><a href="${a.file.url}" target="_blank"><i class="fa-solid fa-paperclip"></i> ${a.file.name}</a></p>`:''}`;list.appendChild(div);});}
+function resetSearch(){document.getElementById('searchInput').value='';renderArticles();}
+</script>
+</body>
+</html>
